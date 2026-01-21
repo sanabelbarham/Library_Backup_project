@@ -5,6 +5,22 @@
 }
 
 <div class="container mt-4">
+
+    <!-- Messages -->
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success">
+            @ViewBag.Success
+        </div>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            @ViewBag.Error
+        </div>
+    }
+
     <!-- Header Section -->
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="fw-bold">
@@ -97,10 +113,12 @@
                                         }
                                         else
                                         {
-                                            <span class="badge bg-danger">
-                                                <i class="bi bi-bookmark-check me-1"></i>
-                                                Borrowed
-                                            </span>
+                                            <a asp-action="Unborrow"
+                                               asp-route-id="@b.BookId"
+                                               class="btn btn-warning btn-sm">
+                                                <i class="bi bi-bookmark-x me-1"></i>
+                                                Unborrow
+                                            </a>
                                         }
                                     </td>
                                 </tr>

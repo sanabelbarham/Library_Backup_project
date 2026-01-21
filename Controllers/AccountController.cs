@@ -27,6 +27,7 @@ namespace Library.Controllers
         [HttpPost]
         public IActionResult CheckUser(User user)
         {
+            //returns user object which contains userid
             var u = _context.Users.FirstOrDefault(x => x.Email == user.Email && x.Password == user.Password);
             if (u != null)
             {

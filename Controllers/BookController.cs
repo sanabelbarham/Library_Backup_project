@@ -17,6 +17,7 @@ namespace Library.Controllers
         // Check if user is logged in
         private bool CheckLogin()
         {
+            // is there  any session created for the follwing userid?
             return HttpContext.Session.GetInt32("UserId") != null;
         }
 
@@ -66,7 +67,7 @@ namespace Library.Controllers
             if (book == null)
                 return NotFound();
 
-        
+
             if (book.UserId != null)
             {
                 ViewBag.Error = "This book is already borrowed.";
@@ -78,6 +79,39 @@ namespace Library.Controllers
 
             return RedirectToAction("Index");
         }
+        public IActionResult Unborrow(int id)
+        {
+            int? userId = HttpContext.Session.GetInt32("UserId");
+            if (userId == null)
+                return RedirectToAction("Login", "Account");
+
+            var book = _context.Books.FirstOrDefault(b => b.BookId == id);
+
+            if (book == null)
+                return NotFound();
+
+            if (book.UserId == null)
+            {
+                ViewBag.Error = "This book is not borrowed.";
+                var books = _context.Books.ToList();
+                return View("Index", books);
+            }
+
+            if (book.UserId != userId)
+            {
+                ViewBag.Error = "You cannot return this book because you didn't borrow it.";
+                var books = _context.Books.ToList();
+                return View("Index", books);
+            }
+
+            book.UserId = null;
+            _context.SaveChanges();
+
+            ViewBag.Success = "Book returned successfully.";
+            var allBooks = _context.Books.ToList();
+            return View("Index", allBooks);
+        }
+
 
     }
 }
