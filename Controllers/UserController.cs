@@ -15,7 +15,7 @@ namespace Library.Controllers
             if (userId == null) return RedirectToAction("Login", "Account");
 
             var user = _context.Users.Find(userId);
-            return View("Index",User); 
+            return View("Index",user); 
         }
 
         public IActionResult Details()
